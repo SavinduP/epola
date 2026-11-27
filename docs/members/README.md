@@ -4,7 +4,7 @@ Each member owns **one part** and builds the **frontend pages for that part**, u
 
 | # | Member | Guide | Owns | Port | Database | Branch |
 |---|---|---|---|---|---|---|
-| 1 | Savindu (lead) | [savindu.md](savindu.md) | Eureka Server, API Gateway, Auth Service, integration | 8761, 8080, 8081 | `epola_auth` | `feature/gateway`, `feature/auth-service` |
+| 1 | Savindu (lead) | [gateway-auth.md](gateway-auth.md) | Eureka Server, API Gateway, Auth Service, integration | 8761, 8080, 8081 | `epola_auth` | `feature/gateway`, `feature/auth-service` |
 | 2 | [MEMBER 2] | [seller-service.md](seller-service.md) | Seller Service, demo data | 8082 | `epola_seller` | `feature/seller-service` |
 | 3 | [MEMBER 3] | [listing-service.md](listing-service.md) | Listing Service | 8083 | `epola_listing` | `feature/listing-service` |
 | 4 | [MEMBER 4] | [matching-service.md](matching-service.md) | Matching Service (core feature) | 8084 | `epola_matching` | `feature/matching-service` |
