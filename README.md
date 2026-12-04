@@ -6,17 +6,17 @@ Sellers (stallholders and farmers) post the produce they have today. A buyer ent
 
 ## Team and parts
 
-| Member | Name | GitHub | Backend part | Web part |
-|---|---|---|---|---|
-| Member 1 (lead) | Savindu | @SavinduP | `seller-service` (Seller → Farmer / Stallholder), `discovery-server` (Eureka), root `pom.xml` | Stall profile, seller profile view |
-| Member 2 | Dinal Perera | @JustIzuya | `user-service` (register, login, JWT, BCrypt) | Sign in, Create account; form fields component |
-| Member 3 | Sathira Dilmith | @Sathiradilmith22 | `listing-service` (produce catalogue, listings, search and filters) | Find produce, Listing details, My listings; data table and produce icon components |
-| Member 4 | Kaminda Kavisara | @kamindakavisara | `matching-service` (3 match strategies, Strategy pattern) | Shop, Basket & options; basket context, kg stepper and bottom sheet components |
-| Member 5 | Komul Harana | @KomulHarana9 | `price-service` (prices, trends and the seller report) | Prices, Seller dashboard; status pill component |
-| Member 6 | Vinuki Thisara | @vinukithisara2006-pixel | `api-gateway` (routes, JWT filter, CORS), Postman collection for all services | none |
-| Member 7 | Saurika Kalhara | @Saurikakalhara11 | none | `epola-web` shell: routing, auth context, API client, app layout, theme styles, toast and loading/empty/error states, 404 |
+| Member | Name | GitHub | Part |
+|---|---|---|---|
+| Member 1 (lead) | Savindu | @SavinduP | `seller-service` (Seller → Farmer / Stallholder), `discovery-server` (Eureka), root `pom.xml` |
+| Member 2 | Dinal Perera | @JustIzuya | `user-service` (register, login, JWT, BCrypt) |
+| Member 3 | Sathira Dilmith | @Sathiradilmith22 | `listing-service` (produce catalogue, listings, search and filters) |
+| Member 4 | Kaminda Kavisara | @kamindakavisara | `matching-service` (3 match strategies, Strategy pattern) |
+| Member 5 | Komul Harana | @KomulHarana9 | `price-service` (prices, trends and the seller report) |
+| Member 6 | Vinuki Thisara | @vinukithisara2006-pixel | `api-gateway` (routes, JWT filter, CORS); web: **buyer pages** (Find produce, Listing details, Shop, Basket & options, Seller profile view) and their components (basket context, kg stepper, bottom sheet, data table, produce icon, status pill) |
+| Member 7 | Saurika Kalhara | @Saurikakalhara11 | `epola-web` shell (routing, auth context, API client, app layout, theme styles, form fields, toast, loading/empty/error states, 404); web: **Sign in / Create account, Prices** and **seller pages** (Seller dashboard, My listings, Stall profile) |
 
-Each page owner builds the shared components listed in their row, in `epola-web/src/components/`, so others can reuse them.
+Members 1–5 also add the Postman requests for their own service (one folder per service: one success and two error requests).
 
 ## Tech stack
 
