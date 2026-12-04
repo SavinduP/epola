@@ -6,15 +6,15 @@ Sellers (stallholders and farmers) post the produce they have today. A buyer ent
 
 ## Team and parts
 
-| Member | Name | GitHub | Part |
-|---|---|---|---|
-| Member 1 (lead) | Savindu | @SavinduP | `seller-service` (Seller → Farmer / Stallholder), `discovery-server` (Eureka), root `pom.xml` |
-| Member 2 | Dinal Perera | @JustIzuya | `user-service` (register, login, JWT, BCrypt) |
-| Member 3 | Sathira Dilmith | @Sathiradilmith22 | `listing-service` (produce catalogue, listings, search and filters) |
-| Member 4 | Kaminda Kavisara | @kamindakavisara | `matching-service` (3 match strategies, Strategy pattern) |
-| Member 5 | Komul Harana | @KomulHarana9 | `price-service` (prices, trends and the seller report) |
-| Member 6 | Vinuki Thisara | @vinukithisara2006-pixel | `api-gateway` (routes, JWT filter, CORS); web: **buyer pages** (Find produce, Listing details, Shop, Basket & options, Seller profile view) and their components (basket context, kg stepper, bottom sheet, data table, produce icon, status pill) |
-| Member 7 | Saurika Kalhara | @Saurikakalhara11 | `epola-web` shell (routing, auth context, API client, app layout, theme styles, form fields, toast, loading/empty/error states, 404); web: **Sign in / Create account, Prices** and **seller pages** (Seller dashboard, My listings, Stall profile) |
+| Member | Name | GitHub | Backend part | Web part |
+|---|---|---|---|---|
+| Member 1 (lead) | Savindu | @SavinduP | `seller-service` (Seller → Farmer / Stallholder), `discovery-server` (Eureka), root `pom.xml` | Web core: routing (`App.jsx`), API client, auth context, hooks; Stall profile page |
+| Member 2 | Dinal Perera | @JustIzuya | `user-service` (register, login, JWT, BCrypt) and `api-gateway` (routes, JWT filter, CORS) | none |
+| Member 3 | Sathira Dilmith | @Sathiradilmith22 | `listing-service` (produce catalogue, listings, search and filters) | My listings page |
+| Member 4 | Kaminda Kavisara | @kamindakavisara | `matching-service` (3 match strategies, Strategy pattern) | none |
+| Member 5 | Komul Harana | @KomulHarana9 | `price-service` (prices, trends and the seller report) | Prices page, Seller dashboard page |
+| Member 6 | Vinuki Thisara | @vinukithisara2006-pixel | none | Buyer pages: Find produce, Listing details, Shop, Basket & options, Seller profile view, and their components (basket context, kg stepper, bottom sheet, data table, produce icon, status pill) |
+| Member 7 | Saurika Kalhara | @Saurikakalhara11 | none | App layout and theme styles, shared components (form fields, toast, loading/empty/error states, icons), Sign in / Create account page, 404 page |
 
 Members 1–5 also add the Postman requests for their own service (one folder per service: one success and two error requests).
 
