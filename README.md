@@ -1,106 +1,123 @@
 # ePola
 
-ePola helps buyers at a wholesale produce market, such as the Dambulla Economic Centre, find what they need and buy a full list across stalls the smart way. Sellers post the produce they have today; a buyer enters a basket, a budget and how many stalls they will visit, and ePola suggests the lowest-total, fewest-stalls and one-stop options. Buyers can hold stock for 20 minutes, and everyone can see today's market prices.
+Smart buying at the **Dambulla Economic Centre**. PUSL2109 Group 7 project: a Spring Boot microservice backend and a React web app for buyers and sellers.
 
-The full plan, features and business rules are in [docs/project-plan.md](docs/project-plan.md).
+Sellers (stallholders and farmers) post the produce they have today. A buyer enters a basket, a budget and how many stalls they want to visit, and ePola suggests three ways to buy it: **lowest total**, **fewest stalls** and **one stop**. Everyone can see today's market prices and price trends, and sellers get a simple sales report.
+
+## Team and parts
+
+| Member | Name | GitHub | Backend part | Web pages |
+|---|---|---|---|---|
+| Member 1 (lead) | Savindu | @SavinduP | `seller-service` (Seller → Farmer / Stallholder), `discovery-server` (Eureka), root `pom.xml` | Stall profile, seller profile view |
+| Member 2 | Dinal Perera | @JustIzuya | `user-service` (register, login, JWT, BCrypt) and `api-gateway` (routes, JWT filter, CORS) | Sign in, Create account |
+| Member 3 | Sathira Dilmith | @Sathiradilmith22 | `listing-service` (produce catalogue, listings, search and filters) | Find produce, Listing details, My listings |
+| Member 4 | Kaminda Kavisara | @kamindakavisara | `matching-service` (3 match strategies, Strategy pattern) | Shop, Basket & options |
+| Member 5 | Komul Harana | @KomulHarana9 | `price-service` seller report part (`ReportController`, `ReportService`) | Seller dashboard |
+| Member 6 | Vinuki Thisara | @vinukithisara2006-pixel | `price-service` prices and trends part (`PriceController`, `PriceService`), Postman collection | Prices |
+| Member 7 | Saurika Kalhara | @Saurikakalhara11 | `epola-web` shell (routing, auth context, API client, layout, shared components) | 404, overall UI consistency |
 
 ## Tech stack
 
-- **Java 21 + Spring Boot 4.2** for six microservices: Auth, Seller, Listing, Matching, Hold and Price, each with its **own database**
-- **Spring Cloud Gateway** as the single entry point and **Netflix Eureka** for service discovery
-- **MariaDB (XAMPP)** running locally on each laptop, one database per service
-- **React + Vite + Tailwind CSS** for the web app, talking to the services only through the gateway
-- **Swagger UI** and **Postman** for API testing, **JUnit** for unit tests, **Maven** for builds
+- **Java 21**, **Spring Boot 4.1.3**, **Spring Cloud 2025.1.5** (pinned in the root `pom.xml`)
+- **Netflix Eureka** for service discovery, **Spring Cloud Gateway** as the single entry point
+- **OpenFeign** for service-to-service calls
+- **MariaDB (XAMPP)**, one database per service, created automatically on first start
+- **React + Vite** web app that talks only to the gateway
+- **Swagger UI**, **Postman**, **JUnit 5 + Mockito**, **Maven**
 
 ## Architecture
 
 ```
-React + Tailwind web app (5173)
-            │
-            ▼
-      API Gateway (8080) ◄──► Eureka Server (8761)
-            │
-  ┌─────────┼──────────┬──────────┬──────────┬──────────┐
-  ▼         ▼          ▼          ▼          ▼          ▼
- Auth     Seller     Listing   Matching     Hold      Price
- 8081      8082       8083       8084       8085       8086
+          React + Vite web app (5173)
+                     │  /api/**
+                     ▼
+          API Gateway (8080)  ◄──►  Eureka Server (8761)
+                     │
+   ┌──────────┬──────┴─────┬────────────┬────────────┐
+   ▼          ▼            ▼            ▼            ▼
+  User     Listing      Matching      Price       Seller
+  8081      8082          8083         8085         8086
+ user_db  listing_db  matching_db   price_db    seller_db
 ```
 
-Every service has its own database. Matching calls Listing and Seller, Hold calls Listing, and Price reads from Listing, all over REST. Routes, service-to-service calls and a full request walk-through are in [docs/architecture.md](docs/architecture.md).
+The web app only calls the gateway (`/api/**`). Services call each other's `/internal/**` endpoints through Eureka; the gateway never routes `/internal`.
 
-**Step-by-step guides for each team member are in [docs/members/](docs/members/).** Start with your own guide.
+| Component | Port | Eureka name | Database | Gateway routes |
+|---|---|---|---|---|
+| discovery-server | 8761 | `discovery-server` | none | none |
+| api-gateway | 8080 | `api-gateway` | none | all `/api/**` |
+| user-service | 8081 | `user-service` | `user_db` | `/api/auth/**`, `/api/users/**` |
+| listing-service | 8082 | `listing-service` | `listing_db` | `/api/listings/**`, `/api/produce/**` |
+| matching-service | 8083 | `matching-service` | `matching_db` | `/api/match/**` |
+| price-service | 8085 | `price-service` | `price_db` | `/api/prices/**`, `/api/reports/**` |
+| seller-service | 8086 | `seller-service` | `seller_db` | `/api/sellers/**` |
 
-## Getting started (every team member)
+## Coding rules (everyone)
 
-You need [JDK 21](https://adoptium.net/), [XAMPP](https://www.apachefriends.org/), [Node.js 22](https://nodejs.org/), Git and IntelliJ IDEA.
+- Base package: **`lk.epola.<service>`**, for example `lk.epola.seller`.
+- Versions live only in the root `pom.xml`. Your module's `pom.xml` uses `lk.epola:epola:0.1.0` as its parent and gives no versions for Spring dependencies.
+- Same layers in every service: `controller`, `service` (interface + Impl), `repository`, `model`, `dto`, `client`, `exception`, `config`.
+- Database URL: `jdbc:mariadb://localhost:3306/<db>?createDatabaseIfNotExist=true`, user `root`, empty password, `ddl-auto=update`.
+- Every error returns the same JSON: `timestamp`, `status`, `error`, `message`, `path`.
+- Each service has Swagger UI at `http://localhost:<port>/swagger-ui/index.html` and its own unit tests.
+
+## Getting started
+
+You need **JDK 21**, **XAMPP**, **Node.js 22 or 24**, **Git** and **IntelliJ IDEA**. Maven does not need to be installed: use the wrapper (`mvnw.cmd`).
 
 1. Clone the repo and make your own branch:
-   ```bash
+   ```
    git clone https://github.com/SavinduP/epola.git
    cd epola
-   git checkout -b feature/<your-part>
+   git checkout -b feature/<your-service>
    ```
-
-2. Start the database. Open the XAMPP Control Panel and start **MySQL**, then open `http://localhost/phpmyadmin` and create these databases (collation `utf8mb4_unicode_ci`):
+2. Create your service with [start.spring.io](https://start.spring.io) (Maven, Java 21, Group `lk.epola`, Artifact `<your-service>`) and unzip it into the repo folder. Then:
+   - in your module's `pom.xml`, change `<parent>` to `lk.epola` / `epola` / `0.1.0` and remove the version lines Spring added;
+   - delete the module's own `mvnw`, `mvnw.cmd`, `.mvn` and `HELP.md` (the repo has one wrapper at the root);
+   - add `<module><your-service></module>` to the root `pom.xml`.
+3. Write your part, commit small steps often and push your branch:
    ```
-   epola_auth   epola_seller   epola_listing   epola_matching   epola_hold   epola_price
+   git add .
+   git commit -m "Short message about what you did"
+   git push -u origin feature/<your-service>
    ```
-   You don't create tables: each service creates its own when it starts.
+4. Open a **pull request** to `main` on GitHub. Nobody pushes straight to `main`.
 
-3. Open the `epola` folder in IntelliJ. For each service you need, right-click its `pom.xml` and choose **Add as Maven Project**.
+Never commit `target/`, `.idea/`, `node_modules/`, `.env` or passwords.
 
-4. Start the backend **in this order**:
-   1. `eureka-server` (wait until the log says *Started*)
-   2. the services you need, for example `auth-service`, `listing-service`
-   3. `api-gateway`
+## Run it
 
-   Open `http://localhost:8761` and check every running service is listed.
-
+1. Start **MySQL** in the XAMPP Control Panel (Apache is not needed). The services create their databases on first start; `db/create-databases.sql` is there to create them by hand in phpMyAdmin.
+   Build everything once with `.\mvnw.cmd -DskipTests package`.
+2. Run **discovery-server** first and wait until http://localhost:8761 opens.
+3. Run the five services: user, seller, listing, matching, price.
+4. Run **api-gateway**.
 5. Start the web app:
-   ```bash
-   cd frontend
+   ```
+   cd epola-web
    npm install
    npm run dev
    ```
-   Open `http://localhost:5173` and sign in with a test account below.
+   Open http://localhost:5173.
 
-### Test accounts (local only, from the demo data)
+Check: the Eureka dashboard lists 6 applications (5 services + the gateway).
 
-All use the password `demo1234`.
+## Project layout
 
-| Email | Role |
-|---|---|
-| `buyer@epola.demo` | Buyer (Nimal Stores) |
-| `seller@epola.demo` | Seller, stall owner (Sunil Perera, stall B-12) |
-| `farmer@epola.demo` | Seller, farmer (K. Bandara, farmer zone A) |
+```
+epola/
+ ├─ pom.xml            root: pins Spring Boot 4.1.3, Spring Cloud 2025.1.5, springdoc, jjwt
+ ├─ mvnw, mvnw.cmd, .mvn/  Maven wrapper
+ ├─ discovery-server/  Eureka service discovery
+ ├─ api-gateway/       routes, JWT filter, CORS
+ ├─ user-service/  seller-service/  listing-service/
+ ├─ matching-service/  price-service/
+ ├─ epola-web/         React + Vite web app
+ ├─ postman/           Postman collection and environment
+ ├─ db/create-databases.sql
+ └─ docs/              plan, guides and AI use log
+```
 
-You can also register new accounts in the app.
+## AI use
 
-### Useful local pages
-
-| Page | URL |
-|---|---|
-| Web app | `http://localhost:5173` |
-| Eureka dashboard | `http://localhost:8761` |
-| API Gateway | `http://localhost:8080/api/...` |
-| phpMyAdmin | `http://localhost/phpmyadmin` |
-| Auth Swagger | `http://localhost:8081/swagger-ui.html` |
-| Seller Swagger | `http://localhost:8082/swagger-ui.html` |
-| Listing Swagger | `http://localhost:8083/swagger-ui.html` |
-| Matching Swagger | `http://localhost:8084/swagger-ui.html` |
-| Hold Swagger | `http://localhost:8085/swagger-ui.html` |
-| Price Swagger | `http://localhost:8086/swagger-ui.html` |
-
-## Team
-
-| Member | GitHub | Part |
-|---|---|---|
-| Savindu (lead) | [@SavinduP](https://github.com/SavinduP) | Eureka, API Gateway, Auth Service, integration |
-| [MEMBER 2] | @TBD | Seller Service, demo data |
-| [MEMBER 3] | @TBD | Listing Service |
-| [MEMBER 4] | @TBD | Matching Service |
-| [MEMBER 5] | @TBD | Hold Service |
-| [MEMBER 6] | @TBD | Price Service, Postman collection |
-| [MEMBER 7] | @TBD | Frontend (React + Tailwind) |
-
-Before you start coding, read [docs/conventions.md](docs/conventions.md): package structure, API rules, error format and the Git workflow everyone follows.
+AI tools were used for planning, explanations and UI design ideas. Every use is recorded in `docs/ai-log.md`, as the module brief requires.
