@@ -115,7 +115,7 @@ epola/
  ├─ epola-web/         React + Vite web app
  ├─ postman/           Postman collection and environment
  ├─ db/create-databases.sql
- └─ docs/              plan, guides and AI use log
+ └─ docs/              architecture, conventions and AI use log
 ```
 
 ## AI use

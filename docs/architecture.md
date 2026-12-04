@@ -1,67 +1,60 @@
 # ePola — Architecture
 
-Every request goes through the API Gateway, which finds each service through Eureka. Each service follows Controller → Service → Repository layers and owns its own database.
+ePola is five Spring Boot microservices behind one API gateway, with Eureka for service discovery and a React web app. Every service owns its own MariaDB database.
 
 ```
-Browser (PC / phone)
-        │
-        ▼
-Frontend (React + Tailwind)  :5173
-        │  all requests
-        ▼
-API Gateway                     :8080  ──looks up──▶  Eureka Server :8761
-        │  routes /api/**                                  ▲
-        ▼                                                  │ every service registers
-┌───────────────────────────────────────────────────────────┐
-│ Auth :8081      Matching :8084 ⭐      Hold :8085          │
-│ Seller :8082    Listing :8083          Price :8086         │
-│              (each with its own database)                 │
-└───────────────────────────────────────────────────────────┘
+          React + Vite web app (5173)
+                     │  /api/**
+                     ▼
+          API Gateway (8080)  ◄──►  Discovery server / Eureka (8761)
+                     │
+   ┌──────────┬──────┴─────┬────────────┬────────────┐
+   ▼          ▼            ▼            ▼            ▼
+  User     Listing      Matching      Price       Seller
+  8081      8082          8083         8085         8086
+ user_db  listing_db  matching_db   price_db    seller_db
 ```
 
-## Services
+## Components
 
-| Service | Port | Database | Responsibility |
-|---|---|---|---|
-| eureka-server | 8761 | – | Service registry |
-| api-gateway | 8080 | – | Single entry point, routing, token check, role rules |
-| auth-service | 8081 | `epola_auth` | Register, login, roles (BUYER / SELLER), issues tokens |
-| seller-service | 8082 | `epola_seller` | Farmer and stallholder profiles, stalls, zones |
-| listing-service | 8083 | `epola_listing` | Today's stock, prices, minimum sale, expiry, reserve |
-| matching-service | 8084 | `epola_matching` | Basket → three buying options |
-| hold-service | 8085 | `epola_hold` | 20-minute holds, accept / decline, expiry |
-| price-service | 8086 | `epola_price` | Daily averages, trends, price tips |
-| frontend | 5173 | – | React + Tailwind web UI for buyers and sellers (Member 7) |
+| Component | Port | Eureka name | Database | Owner |
+|---|---|---|---|---|
+| discovery-server | 8761 | `discovery-server` | none | Member 1 |
+| api-gateway | 8080 | `api-gateway` | none | Member 2 |
+| user-service | 8081 | `user-service` | `user_db` | Member 2 |
+| listing-service | 8082 | `listing-service` | `listing_db` | Member 3 |
+| matching-service | 8083 | `matching-service` | `matching_db` | Member 4 |
+| price-service | 8085 | `price-service` | `price_db` | Members 5 and 6 |
+| seller-service | 8086 | `seller-service` | `seller_db` | Member 1 |
+| epola-web | 5173 | none | browser storage | Member 7 |
 
 ## Gateway routes
 
 | Path | Service |
 |---|---|
-| `/api/auth/**` | auth-service |
-| `/api/sellers/**`, `/api/stalls/**` | seller-service |
-| `/api/listings/**` | listing-service |
-| `/api/matches/**` | matching-service |
-| `/api/holds/**` | hold-service |
-| `/api/prices/**` | price-service |
+| `/api/auth/**`, `/api/users/**` | user-service |
+| `/api/sellers/**` | seller-service |
+| `/api/listings/**`, `/api/produce/**` | listing-service |
+| `/api/match/**` | matching-service |
+| `/api/prices/**`, `/api/reports/**` | price-service |
 
-## Calls between services (REST)
+The gateway checks the JWT on every request except sign in and register, then passes the user on to the service in the `X-User-Id` and `X-User-Role` headers.
+
+## Service-to-service calls
+
+Services call each other with OpenFeign, through Eureka, on `/internal/**` endpoints. The gateway never routes `/internal`.
 
 | Caller | Calls | Why |
 |---|---|---|
-| matching-service | listing-service | Gets live listings for the requested produce |
-| matching-service | seller-service | Gets stall numbers and zones for the options |
-| hold-service | listing-service | Reserves and releases stock |
-| price-service | listing-service | Reads listing prices to compute averages |
+| user-service | seller-service | create the seller profile when a seller registers |
+| listing-service | seller-service | stall and seller details for a listing |
+| matching-service | listing-service | today's listings and stock for a basket |
+| price-service | listing-service | today's prices for the price board and trends |
+| price-service (report) | matching-service | how often a stall appeared in buyers' options |
 
-The React frontend is not a Spring service and does not register with Eureka; it calls only the gateway, which allows it through CORS.
+## Main design choices
 
-Services find each other by name through Eureka (for example `http://listing-service`), never by a hard-coded port.
-
-## Example request flow: "Find best options"
-
-1. The buyer submits a basket on the frontend.
-2. The frontend sends `POST /api/matches` to the gateway (port 8080).
-3. The gateway checks the buyer's token and role, asks Eureka where `matching-service` is, and forwards the request.
-4. Matching calls `listing-service` for live listings and `seller-service` for stall details.
-5. Matching runs its three strategies and returns the options.
-6. The frontend shows the options to the buyer.
+- **Database per service:** no service reads another service's tables; it asks the owning service over REST.
+- **Inheritance:** `Seller` is an abstract class with `Farmer` and `Stallholder` subclasses (seller-service).
+- **Strategy pattern:** `MatchStrategy` with `LowestTotalStrategy`, `FewestStallsStrategy` and `OneStopStrategy` (matching-service).
+- **Common error JSON** in every service: `timestamp`, `status`, `error`, `message`, `path`.
