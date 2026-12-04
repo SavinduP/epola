@@ -20,11 +20,11 @@ ePola is five Spring Boot microservices behind one API gateway, with Eureka for 
 | Component | Port | Eureka name | Database | Owner |
 |---|---|---|---|---|
 | discovery-server | 8761 | `discovery-server` | none | Member 1 |
-| api-gateway | 8080 | `api-gateway` | none | Member 2 |
+| api-gateway | 8080 | `api-gateway` | none | Member 6 |
 | user-service | 8081 | `user-service` | `user_db` | Member 2 |
 | listing-service | 8082 | `listing-service` | `listing_db` | Member 3 |
 | matching-service | 8083 | `matching-service` | `matching_db` | Member 4 |
-| price-service | 8085 | `price-service` | `price_db` | Members 5 and 6 |
+| price-service | 8085 | `price-service` | `price_db` | Member 5 |
 | seller-service | 8086 | `seller-service` | `seller_db` | Member 1 |
 | epola-web | 5173 | none | browser storage | Member 7 |
 

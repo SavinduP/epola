@@ -6,15 +6,17 @@ Sellers (stallholders and farmers) post the produce they have today. A buyer ent
 
 ## Team and parts
 
-| Member | Name | GitHub | Backend part | Web pages |
+| Member | Name | GitHub | Backend part | Web part |
 |---|---|---|---|---|
 | Member 1 (lead) | Savindu | @SavinduP | `seller-service` (Seller → Farmer / Stallholder), `discovery-server` (Eureka), root `pom.xml` | Stall profile, seller profile view |
-| Member 2 | Dinal Perera | @JustIzuya | `user-service` (register, login, JWT, BCrypt) and `api-gateway` (routes, JWT filter, CORS) | Sign in, Create account |
-| Member 3 | Sathira Dilmith | @Sathiradilmith22 | `listing-service` (produce catalogue, listings, search and filters) | Find produce, Listing details, My listings |
-| Member 4 | Kaminda Kavisara | @kamindakavisara | `matching-service` (3 match strategies, Strategy pattern) | Shop, Basket & options |
-| Member 5 | Komul Harana | @KomulHarana9 | `price-service` seller report part (`ReportController`, `ReportService`) | Seller dashboard |
-| Member 6 | Vinuki Thisara | @vinukithisara2006-pixel | `price-service` prices and trends part (`PriceController`, `PriceService`), Postman collection | Prices |
-| Member 7 | Saurika Kalhara | @Saurikakalhara11 | `epola-web` shell (routing, auth context, API client, layout, shared components) | 404, overall UI consistency |
+| Member 2 | Dinal Perera | @JustIzuya | `user-service` (register, login, JWT, BCrypt) | Sign in, Create account; form fields component |
+| Member 3 | Sathira Dilmith | @Sathiradilmith22 | `listing-service` (produce catalogue, listings, search and filters) | Find produce, Listing details, My listings; data table and produce icon components |
+| Member 4 | Kaminda Kavisara | @kamindakavisara | `matching-service` (3 match strategies, Strategy pattern) | Shop, Basket & options; basket context, kg stepper and bottom sheet components |
+| Member 5 | Komul Harana | @KomulHarana9 | `price-service` (prices, trends and the seller report) | Prices, Seller dashboard; status pill component |
+| Member 6 | Vinuki Thisara | @vinukithisara2006-pixel | `api-gateway` (routes, JWT filter, CORS), Postman collection for all services | none |
+| Member 7 | Saurika Kalhara | @Saurikakalhara11 | none | `epola-web` shell: routing, auth context, API client, app layout, theme styles, toast and loading/empty/error states, 404 |
+
+Each page owner builds the shared components listed in their row, in `epola-web/src/components/`, so others can reuse them.
 
 ## Tech stack
 
