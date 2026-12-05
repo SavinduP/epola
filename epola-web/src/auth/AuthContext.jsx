@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from 'react'
-import { api, setToken, clearToken } from '../api/client'
+import { setToken, clearToken } from '../api/client'
 
 const USER_KEY = 'epola.user'
 
@@ -13,23 +13,23 @@ function loadUser() {
 export function AuthProvider({ children }) {
     const [user, setUser] = useState(loadUser)
 
-    async function login(email, password) {
-        const data = await api('/auth/login', { method: 'POST', body: { email, password } })
-        setToken(data.token)
-        const u = { userId: data.userId, role: data.role, name: data.name }
+    function signIn(session) {
+        setToken(session.token)
+        const u = { userId: session.userId, role: session.role, name: session.name }
         localStorage.setItem(USER_KEY, JSON.stringify(u))
         setUser(u)
         return u
     }
 
-    function logout() {
+
+    function signOut() {
         clearToken()
         localStorage.removeItem(USER_KEY)
         setUser(null)
     }
 
     return (
-        <AuthContext.Provider value={{ user, login, logout }}>
+        <AuthContext.Provider value={{ user, signIn, signOut }}>
             {children}
         </AuthContext.Provider>
     )
