@@ -104,6 +104,69 @@ Never commit `target/`, `.idea/`, `node_modules/`, `.env` or passwords.
 
 Check: the Eureka dashboard lists 6 applications (5 services + the gateway).
 
+## Shared rules between services
+
+These rules keep the services working together. Every member follows them in their own code.
+
+### Ids and the signed-in user
+
+- The gateway checks the JWT and passes the user on in the `X-User-Id` and `X-User-Role` headers. Services read the user from these headers, never from the request body.
+- **"Seller id" always means the seller's user id** (the same number as in user-service), so seller-service, listing-service, matching-service and price-service all use one id per seller.
+
+### Test accounts (seed data in user-service)
+
+All test accounts use the password **`Epola@123`**.
+
+| User id | Account | Email | Role |
+|---|---|---|---|
+| 1 | Nimal Stores | nimal@epola.test | Buyer |
+| 2 | Green Leaf Hotel | greenleaf@epola.test | Buyer |
+| 3 | Sunil Perera, stall B-12, zone B | sunil@epola.test | Seller (stallholder) |
+| 4 | Ruwan Bandara, stall A-05, zone A | ruwan@epola.test | Seller (stallholder) |
+| 5 | Chamari Silva, stall C-03, zone C | chamari@epola.test | Seller (stallholder) |
+| 6 | Dinesh Kumara, stall D-02, zone D | dinesh@epola.test | Seller (stallholder) |
+| 7 | Kamal Farm, Galewela | kamal@epola.test | Seller (farmer) |
+| 8 | Saman's Hill Farm, Nuwara Eliya | saman@epola.test | Seller (farmer) |
+
+### Seed data per service
+
+Each service loads its own test data on start in `config/SeedData.java`, only when its table is empty. Services refer to each other's rows by id, so keep these ids the same:
+
+| Service | Owner | Seed data |
+|---|---|---|
+| user-service | Member 2 | the 8 accounts above (user ids 1 to 8) |
+| seller-service | Member 1 | 6 seller profiles for users 3 to 8 |
+| listing-service | Member 3 | 15 produce items (produce ids 1 to 15) and listings for today |
+| matching-service | Member 4 | one previous basket for Nimal Stores (user 1) |
+| price-service | Member 5 | 7 days of price history before today |
+
+The ids are only right on a fresh database. To start again, drop the five databases in phpMyAdmin and restart the services.
+
+### Common error format
+
+Every service returns errors in the same JSON shape, from its `GlobalExceptionHandler`:
+
+```json
+{ "timestamp": "2026-12-09T09:41:12", "status": 404, "error": "NOT_FOUND",
+  "message": "Listing 5 was not found", "path": "/api/listings/5" }
+```
+
+| Code | Status | When |
+|---|---|---|
+| `VALIDATION_FAILED` | 400 | a request field is missing or wrong (add a `fields` map with one message per field) |
+| `UNAUTHORIZED` | 401 | no token or a bad token |
+| `FORBIDDEN` | 403 | wrong role |
+| `NOT_FOUND` | 404 | the id does not exist |
+| `CONFLICT` | 409 | not enough stock, or two edits at once |
+| `RULE_BROKEN` | 422 | a business rule is broken |
+| `SERVICE_UNAVAILABLE` | 503 | a service this one calls is down |
+
+### Useful options
+
+- **Swagger UI** for each service: `http://localhost:<port>/swagger-ui/index.html`
+- **JWT secret:** user-service and api-gateway read the `EPOLA_JWT_SECRET` environment variable (at least 32 characters). Both must use the same value; a development default is fine for the demo.
+- **Different MySQL port or password:** add `--spring.datasource.url=...` or `--spring.datasource.password=...` to the run configuration.
+
 ## Project layout
 
 ```
