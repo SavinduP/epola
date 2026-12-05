@@ -22,6 +22,7 @@
     <!-- Add your module here when you merge it. -->
     <modules>
         <module>discovery-server</module>
+        <module>user-service</module>
     </modules>
 
     <properties>
