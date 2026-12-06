@@ -14,6 +14,7 @@ export function BasketProvider({ children }) {
     const key = 'epola.basket.' + (user ? user.userId : 'guest')
 
     const [state, setState] = useState(() => ({ key, ...load(key) }))
+
     if (state.key !== key) {
         setState({ key, ...load(key) })
     }
@@ -69,4 +70,18 @@ export function BasketProvider({ children }) {
         setState(s => ({ ...s, items: newItems.slice(0, MAX_ITEMS), budget: newBudget }))
     }
 
-    function clear()
+    function clear() {
+        setState(s => ({ ...s, items: [], budget: null }))
+    }
+
+    const value = {
+        items, budget, count: items.length, maxItems: MAX_ITEMS,
+        has, add, remove, setKg, toggle, setBudget, replace, clear,
+    }
+
+    return <BasketContext.Provider value={value}>{children}</BasketContext.Provider>
+}
+
+export function useBasket() {
+    return useContext(BasketContext)
+}
