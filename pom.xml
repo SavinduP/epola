@@ -19,10 +19,10 @@
     <name>ePola</name>
     <description>ePola: smart buying at the Dambulla Economic Centre (PUSL2109)</description>
 
-    <!-- Add your module here when you merge it. -->
     <modules>
         <module>discovery-server</module>
         <module>user-service</module>
+        <module>listing-service</module>
     </modules>
 
     <properties>
