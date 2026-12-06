@@ -58,3 +58,31 @@ Services call each other with OpenFeign, through Eureka, on `/internal/**` endpo
 - **Inheritance:** `Seller` is an abstract class with `Farmer` and `Stallholder` subclasses (seller-service).
 - **Strategy pattern:** `MatchStrategy` with `LowestTotalStrategy`, `FewestStallsStrategy` and `OneStopStrategy` (matching-service).
 - **Common error JSON** in every service: `timestamp`, `status`, `error`, `message`, `path`.
+
+## API contracts
+
+Services and pages talk to each other only through these paths and JSON shapes. Keep the paths and field names exactly as written, so code from different members fits together. How each service works inside is up to its owner.
+
+### seller-service (Member 1)
+
+`{id}` is always the seller's **user id**.
+
+| Method and path | Called by | Request body | Response |
+|---|---|---|---|
+| `GET /api/sellers/me` | web: Stall profile page | | `SellerResponse` |
+| `PUT /api/sellers/me` | web: Stall profile page | `UpdateSellerRequest` | `SellerResponse` |
+| `GET /api/sellers/{id}` | web: buyer's Seller profile view | | `SellerResponse` |
+| `POST /internal/sellers` | user-service, when a seller registers | `CreateSellerRequest` | `SellerSummary` (201) |
+| `GET /internal/sellers/{id}` | listing-service, when a listing is created | | `SellerSummary` |
+
+| JSON | Fields |
+|---|---|
+| `SellerResponse` | `id`, `type`, `displayName`, `phone`, `about`, `stallCode`, `zone`, `farmLocation`, `farmSize`, `locationLabel` |
+| `SellerSummary` | `id`, `displayName`, `type`, `stallCode`, `locationLabel`, `phone` |
+| `CreateSellerRequest` | `userId`, `type`, `displayName`, `phone`, `stallCode`, `zone`, `farmLocation`, `farmSize` |
+| `UpdateSellerRequest` | `displayName`, `phone`, `about`, `stallCode`, `zone`, `farmLocation`, `farmSize` |
+
+- `type` is the text `"FARMER"` or `"STALLHOLDER"`.
+- `locationLabel` is `"Stall B-12, zone B"` for a stallholder and the farm location (for example `"Galewela"`) for a farmer.
+- Stallholder-only fields are `null` for a farmer, and farmer-only fields are `null` for a stallholder.
+- Validation (400): `phone` must look like `07XXXXXXXX`, `stallCode` like `B-12`, `zone` must be `A` to `D`.
