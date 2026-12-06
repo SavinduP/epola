@@ -23,6 +23,7 @@
         <module>discovery-server</module>
         <module>user-service</module>
         <module>listing-service</module>
+        <module>seller-service</module>
     </modules>
 
     <properties>
