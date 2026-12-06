@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './auth/AuthContext'
 import RequireRole from './auth/RequireRole'
+import Find from './pages/buyer/Find'
 
 function ComingSoon({ title }) {
   return <h2>{title}: coming soon</h2>
@@ -20,7 +21,7 @@ export default function App() {
 
         <Route element={<RequireRole role="BUYER" />}>
           <Route path="/buyer" element={<ComingSoon title="Shop" />} />
-          <Route path="/buyer/find" element={<ComingSoon title="Find produce" />} />
+            <Route path="/buyer/find" element={<Find />} />
           <Route path="/buyer/listings/:id" element={<ComingSoon title="Listing details" />} />
           <Route path="/buyer/basket" element={<ComingSoon title="Basket & options" />} />
           <Route path="/buyer/prices" element={<ComingSoon title="Prices" />} />
