@@ -3,6 +3,7 @@ export class ApiError extends Error {
         super(body?.message || 'Something went wrong. Please try again')
         this.status = status
         this.code = body?.error
+        this.fields = body?.fields || {}
     }
 }
 
