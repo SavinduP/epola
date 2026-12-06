@@ -4,12 +4,15 @@ import './index.css'
 import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthContext'
+import { BasketProvider } from './basket/BasketContext'
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
         <BrowserRouter>
             <AuthProvider>
-                <App />
+                <BasketProvider>
+                    <App />
+                </BasketProvider>
             </AuthProvider>
         </BrowserRouter>
     </StrictMode>,
