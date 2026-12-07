@@ -4,18 +4,11 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "users")
-public class User {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+public class User extends BaseEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -49,8 +42,6 @@ public class User {
         this.businessName = businessName;
     }
 
-    public Long getId() { return id; }
-
     public Role getRole() { return role; }
 
     public String getFullName() { return fullName; }
@@ -64,5 +55,5 @@ public class User {
     public String getBusinessName() { return businessName; }
 
     // No setter for passwordHash on purpose (encapsulation).
-    // changePassword(old, new, encoder) comes tomorrow, once the encoder class exists.
+    // changePassword(old, new, encoder) is added in the next commit.
 }
