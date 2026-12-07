@@ -18,6 +18,7 @@ The design is in [docs/architecture.md](docs/architecture.md), the team rules in
 | Member 6 | Vinuki Thisara | @vinuki2006 | none | Buyer pages: Find produce, Shop, Listing details, Basket & options, and their components (basket context, kg stepper, data table, produce icon, status pill) |
 | Member 7 | Saurika Kalhara | @Saurikakalhara11 | none | App layout and theme styles (tokens, global and page styles), top bar (AppShell), shared components (icons, form fields, page bits), Sign in / Create account page |
 | Member 8 | Abhi | @Abhiiman | none | Shared components (loading/empty/error states, toast, bottom sheet), 404 page, UI gallery page, Seller profile view |
+
 Members 1–5 also add the Postman requests for their own service (one folder per service: one success and two error requests).
 
 ## What runs where
