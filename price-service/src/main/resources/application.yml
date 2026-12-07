@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: price-service
+  datasource:
+    url: jdbc:mariadb://localhost:3306/price_db?createDatabaseIfNotExist=true
+    username: root
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+server:
+  port: 8085
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
