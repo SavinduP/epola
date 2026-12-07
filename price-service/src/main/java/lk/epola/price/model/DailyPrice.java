@@ -2,9 +2,6 @@ package lk.epola.price.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 
@@ -19,11 +16,7 @@ import java.time.LocalDate;
                 columnNames = {"produce_id", "market_date"}
         )
 )
-public class DailyPrice {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+public class DailyPrice extends BaseEntity {
 
     @Column(name = "produce_id", nullable = false, updatable = false)
     private Long produceId;
@@ -66,10 +59,6 @@ public class DailyPrice {
         this.maxPrice = maxPrice;
         this.sellerCount = sellerCount;
         this.totalKg = totalKg;
-    }
-
-    public Long getId() {
-        return id;
     }
 
     public Long getProduceId() {
