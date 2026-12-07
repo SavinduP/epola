@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { useBasket } from '../../basket/BasketContext'
+import ProduceIcon from '../../components/ProduceIcon'
 
 const SAMPLE = [
-    { id: 1, name: 'Carrot', category: 'VEGETABLES' },
-    { id: 2, name: 'Beans', category: 'VEGETABLES' },
-    { id: 3, name: 'Tomato', category: 'VEGETABLES' },
-    { id: 4, name: 'Banana', category: 'FRUITS' },
-    { id: 5, name: 'Papaya', category: 'FRUITS' },
-    { id: 6, name: 'Cabbage', category: 'VEGETABLES' },
+    { id: 1, name: 'Carrot', category: 'VEGETABLES', icon: 'carrot' },
+    { id: 2, name: 'Beans', category: 'VEGETABLES', icon: 'beans' },
+    { id: 3, name: 'Tomato', category: 'VEGETABLES', icon: 'tomato' },
+    { id: 4, name: 'Banana', category: 'FRUITS', icon: 'banana' },
+    { id: 5, name: 'Papaya', category: 'FRUITS', icon: 'papaya' },
+    { id: 6, name: 'Cabbage', category: 'VEGETABLES', icon: 'cabbage' },
 ]
 
 export default function Find() {
@@ -41,6 +42,7 @@ export default function Find() {
             <ul>
                 {shown.map(p => (
                     <li key={p.id}>
+                        <ProduceIcon icon={p.icon} size={40} />{' '}
                         {p.name}{' '}
                         {basket.has(p.id)
                             ? <span>In basket ✓</span>
