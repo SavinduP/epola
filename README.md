@@ -15,9 +15,9 @@ The design is in [docs/architecture.md](docs/architecture.md), the team rules in
 | Member 3 | Sathira Dilmith | @Sathiradilmith22 | `listing-service` (produce catalogue, listings, search and filters) | My listings page |
 | Member 4 | Kaminda Kavisara | @kamindakavisara | `matching-service` (3 match strategies, Strategy pattern) | none |
 | Member 5 | Komul Harana | @KomulHarana9 | `price-service` (prices, trends and the seller report) | Prices page, Seller dashboard page |
-| Member 6 | Vinuki Thisara | @vinukithisara2006-pixel | none | Buyer pages: Find produce, Listing details, Shop, Basket & options, Seller profile view, and their components (basket context, kg stepper, bottom sheet, data table, produce icon, status pill) |
-| Member 7 | Saurika Kalhara | @Saurikakalhara11 | none | App layout and theme styles, shared components (form fields, toast, loading/empty/error states, icons), Sign in / Create account page, 404 page |
-
+| Member 6 | Vinuki Thisara | @vinuki2006 | none | Buyer pages: Find produce, Shop, Listing details, Basket & options, and their components (basket context, kg stepper, data table, produce icon, status pill) |
+| Member 7 | Saurika Kalhara | @Saurikakalhara11 | none | App layout and theme styles (tokens, global and page styles), top bar (AppShell), shared components (icons, form fields, page bits), Sign in / Create account page |
+| Member 8 | Abhi | @Abhiiman | none | Shared components (loading/empty/error states, toast, bottom sheet), 404 page, UI gallery page, Seller profile view |
 Members 1–5 also add the Postman requests for their own service (one folder per service: one success and two error requests).
 
 ## What runs where
