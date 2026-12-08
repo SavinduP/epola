@@ -7,7 +7,7 @@ import lk.epola.user.dto.UserResponse;
 /** What a signed-in user can do with their own account. */
 public interface AccountService {
 
-    UserResponse getMe(Long userId);
+    UserResponse me(Long userId);
 
     UserResponse updateMe(Long userId, UpdateMeRequest request);
 
