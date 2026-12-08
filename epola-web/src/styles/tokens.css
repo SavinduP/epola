@@ -1,0 +1,47 @@
+/* ePola design tokens, taken from the team's UI designs (ePola_UI_Pages.html). */
+@font-face {
+  font-family: 'Freesentation';
+  src: url('../assets/fonts/Freesentation.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  /* brand */
+  --deep: #10291D;       /* nav, header, dark panels */
+  --green: #176B3A;      /* primary buttons, links, selected */
+  --lime: #A8D86E;       /* active nav item */
+  --sun: #F2B705;        /* highlights, chosen option badge */
+
+  /* surfaces */
+  --bg: #F4F7F2;         /* page */
+  --bg-soft: #F1F6EF;    /* sign-in page */
+  --card: #FFFFFF;
+  --tint: #E4F1E6;       /* soft green */
+  --cream: #FDF3D0;      /* soft yellow */
+  --code: #F0F4EC;       /* unselected chips */
+
+  /* text and lines */
+  --ink: #1A2B1F;
+  --ink-strong: #142B20;
+  --muted: #5A665D;
+  --line: #D9DED6;
+  --line-soft: #E2E8DE;
+
+  /* status */
+  --red: #B3261E;        /* price up, errors */
+  --red-bg: #FBE3E1;
+  --field-error: #D9776B;
+
+  /* shape and spacing */
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --tap: 44px;           /* minimum tap target (HCI) */
+  --bottom-nav: 64px;    /* phone tab bar height */
+  --header-text: #E3EFE6;
+  --header-sub: #B9D3C0;
+  --shadow: 0 4px 24px rgba(16, 41, 29, 0.08);
+
+  --font: 'Freesentation', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
