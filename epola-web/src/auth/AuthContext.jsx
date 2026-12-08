@@ -1,40 +1,58 @@
-import { createContext, useContext, useState } from 'react'
-import { setToken, clearToken } from '../api/client'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { setSessionExpiredHandler } from '../api/client.js'
 
-const USER_KEY = 'epola.user'
-
+const KEY = 'epola-session'
 const AuthContext = createContext(null)
 
-function loadUser() {
-    const saved = localStorage.getItem(USER_KEY)
-    return saved ? JSON.parse(saved) : null
+function readSession() {
+    try {
+        const raw = localStorage.getItem(KEY) ?? sessionStorage.getItem(KEY)
+        return raw ? JSON.parse(raw) : null
+    } catch {
+        return null
+    }
 }
 
+/** The signed-in user: { token, userId, role, name }. Saved per device when "keep me signed in" is ticked. */
 export function AuthProvider({ children }) {
-    const [user, setUser] = useState(loadUser)
+    const [user, setUser] = useState(readSession)
 
-    function signIn(session) {
-        setToken(session.token)
-        const u = { userId: session.userId, role: session.role, name: session.name }
-        localStorage.setItem(USER_KEY, JSON.stringify(u))
-        setUser(u)
-        return u
-    }
+    const signIn = useCallback((session, remember) => {
+        try {
+            (remember ? localStorage : sessionStorage).setItem(KEY, JSON.stringify(session))
+        } catch {
+            // storage blocked: the session lives in memory only
+        }
+        setUser(session)
+    }, [])
 
-
-    function signOut() {
-        clearToken()
-        localStorage.removeItem(USER_KEY)
+    const signOut = useCallback(() => {
+        try {
+            localStorage.removeItem(KEY)
+            sessionStorage.removeItem(KEY)
+        } catch {
+            // ignore
+        }
         setUser(null)
-    }
+    }, [])
 
-    return (
-        <AuthContext.Provider value={{ user, signIn, signOut }}>
-            {children}
-        </AuthContext.Provider>
-    )
+    // A 401 on a signed-in call means the token expired: sign out so the app shows the sign-in page.
+    useEffect(() => {
+        setSessionExpiredHandler(() => {
+            signOut()
+        })
+        return () => setSessionExpiredHandler(null)
+    }, [signOut])
+
+    const value = useMemo(() => ({ user, signIn, signOut }), [user, signIn, signOut])
+    return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
 export function useAuth() {
     return useContext(AuthContext)
+}
+
+/** Token for the API client, read outside React. */
+export function currentToken() {
+    return readSession()?.token ?? null
 }
