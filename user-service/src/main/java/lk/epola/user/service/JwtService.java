@@ -20,14 +20,15 @@ import lk.epola.user.model.User;
 @Service
 public class JwtService {
 
-    private static final Duration VALID_FOR = Duration.ofHours(12);
-
     private final SecretKey key;
+    private final Duration validFor;
 
-    // EPOLA_JWT_SECRET must be at least 32 characters and identical in user-service
-    // and the gateway. The default is only for local development.
-    public JwtService(@Value("${EPOLA_JWT_SECRET:epola-development-secret-key-do-not-use-in-production}") String secret) {
+    // epola.jwt.secret must be at least 32 characters and identical in user-service
+    // and the api-gateway, otherwise the gateway rejects every token.
+    public JwtService(@Value("${epola.jwt.secret}") String secret,
+                      @Value("${epola.jwt.hours:12}") long hours) {
         this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        this.validFor = Duration.ofHours(hours);
     }
 
     public String createToken(User user) {
@@ -37,7 +38,7 @@ public class JwtService {
                 .claim("role", user.getRole().name())
                 .claim("name", user.getFullName())
                 .issuedAt(now)
-                .expiration(new Date(now.getTime() + VALID_FOR.toMillis()))
+                .expiration(new Date(now.getTime() + validFor.toMillis()))
                 .signWith(key)
                 .compact();
     }
