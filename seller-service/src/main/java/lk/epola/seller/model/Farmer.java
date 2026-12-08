@@ -1,23 +1,41 @@
 package lk.epola.seller.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
 
 @Entity
 @DiscriminatorValue("FARMER")
 public class Farmer extends Seller {
 
-    @Column(length = 80)
+    @Column(name = "farm_location", length = 80)
     private String farmLocation;
 
-    @Column(length = 40)
+    @Column(name = "farm_size", length = 40)
     private String farmSize;
 
     protected Farmer() {
-        // required by JPA
+        // for JPA
     }
 
-    public Farmer(Long userId, String displayName, String phone, String farmLocation, String farmSize) {
-        super(userId, displayName, phone);
+    public Farmer(Long userId, String displayName, String phone, String about, String farmLocation,
+                  String farmSize) {
+        super(userId, displayName, phone, about);
+        this.farmLocation = farmLocation;
+        this.farmSize = farmSize;
+    }
+
+    @Override
+    public String locationLabel() {
+        return "Farmer · " + farmLocation;
+    }
+
+    @Override
+    public SellerType type() {
+        return SellerType.FARMER;
+    }
+
+    public void updateFarm(String farmLocation, String farmSize) {
         this.farmLocation = farmLocation;
         this.farmSize = farmSize;
     }
@@ -28,15 +46,5 @@ public class Farmer extends Seller {
 
     public String getFarmSize() {
         return farmSize;
-    }
-
-    @Override
-    public SellerType type() {
-        return SellerType.FARMER;
-    }
-
-    @Override
-    public String locationLabel() {
-        return farmLocation;
     }
 }
