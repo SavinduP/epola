@@ -1,0 +1,86 @@
+.kg-stepper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kg-stepper-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kg-stepper-row > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--green);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--green);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.kg-stepper-row > button:disabled {
+  border-color: var(--line);
+  color: var(--line);
+  cursor: not-allowed;
+}
+
+.kg-stepper-box {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  overflow: hidden;
+}
+
+.kg-stepper-box:focus-within {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+
+.kg-stepper-box input {
+  width: 72px;
+  height: 46px;
+  border: none;
+  outline: none;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.kg-stepper-box input::-webkit-outer-spin-button,
+.kg-stepper-box input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.kg-stepper-box span {
+  padding: 0 12px 0 0;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.kg-stepper.large .kg-stepper-row > button {
+  width: 56px;
+  height: 56px;
+}
+
+.kg-stepper.large .kg-stepper-box input {
+  width: 96px;
+  height: 54px;
+  font-size: 22px;
+}
+
+.kg-stepper-msg {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6b4e00;
+}
