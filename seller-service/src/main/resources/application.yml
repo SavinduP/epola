@@ -1,0 +1,38 @@
+server:
+  port: 8086
+
+spring:
+  cloud:
+    loadbalancer:
+      cache:
+        ttl: 5s
+  application:
+    name: seller-service
+  datasource:
+    # XAMPP MariaDB: user root, empty password. The database is created on first start.
+    url: jdbc:mariadb://localhost:3306/seller_db?createDatabaseIfNotExist=true
+    username: root
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    # Local development: notice new or stopped services within seconds.
+    registry-fetch-interval-seconds: 5
+  instance:
+    # Register as localhost so the system keeps working when the laptop's network changes.
+    hostname: localhost
+    prefer-ip-address: false
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 15
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
