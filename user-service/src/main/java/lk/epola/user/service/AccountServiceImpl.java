@@ -24,7 +24,7 @@ public class AccountServiceImpl implements AccountService {
 
     @Override
     @Transactional(readOnly = true)
-    public UserResponse getMe(Long userId) {
+    public UserResponse me(Long userId) {
         return UserResponse.from(find(userId));
     }
 
