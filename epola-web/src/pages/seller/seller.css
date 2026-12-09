@@ -1,0 +1,70 @@
+/* ---------- quick update buttons ---------- */
+.quick {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.btn.soft {
+    background: var(--tint);
+    color: var(--green);
+}
+
+.btn.soft:hover:not(:disabled) {
+    background: #d3e9d7;
+}
+
+.btn.grey {
+    background: var(--code);
+    color: var(--ink);
+}
+
+.btn.grey:hover:not(:disabled) {
+    background: #e2e8dc;
+}
+
+/* ---------- listings form ---------- */
+.listing-form {
+    scroll-margin-top: 90px;
+}
+
+.data-table tr.row-editing td {
+    background: #fffbea;
+}
+
+/* ---------- profile ---------- */
+.type-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border: 2px solid var(--sun);
+    border-radius: var(--radius);
+    background: #fffbea;
+}
+
+.card.preview-card {
+    background: var(--deep);
+    color: #fff;
+}
+
+.card.preview-card .strong {
+    color: #fff;
+}
+
+.card.preview-card .muted,
+.card.preview-card .small {
+    color: var(--header-sub);
+}
+
+.preview-eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: var(--lime);
+}
+
+.time-input {
+    max-width: 100%;
+}
