@@ -1,0 +1,340 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--sun);
+  color: var(--ink-strong);
+  font-weight: 800;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- header (design: dark bar, logo pill, rounded nav, user chip) ---------- */
+.app-header {
+  background: var(--deep);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.app-header-in {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px 28px;
+}
+
+.brand {
+  display: flex;
+  background: #fff;
+  border-radius: 12px;
+  padding: 4px 10px;
+  flex-shrink: 0;
+}
+
+.brand img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.top-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: var(--header-text);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.top-nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.top-nav-link.active {
+  background: var(--lime);
+  color: var(--deep);
+  font-weight: 800;
+}
+
+.user-menu {
+  margin-left: auto;
+  position: relative;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 6px 14px 6px 6px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.user-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.user-sub {
+  font-size: 12px;
+  color: var(--header-sub);
+}
+
+.user-popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 180px;
+  padding: 6px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 12px 32px rgba(16, 41, 29, 0.2);
+}
+
+.user-popover button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.user-popover button:hover {
+  background: var(--tint);
+}
+
+/* ---------- offline banner (G5) ---------- */
+.offline-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--cream);
+  color: #6b4e00;
+  font-weight: 700;
+  text-align: center;
+}
+
+.shell-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+
+/* ---------- phone tab bar (G1) ---------- */
+.bottom-nav {
+  display: none;
+}
+
+/* Tablets: keep one header row; the user chip shrinks to its avatar. */
+@media (max-width: 1100px) {
+  .user-text {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .app-header-in {
+    padding: 10px 16px;
+    gap: 10px 12px;
+  }
+
+  .top-nav-link {
+    padding: 0 12px;
+  }
+
+  .top-nav-link svg {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-header-in {
+    flex-wrap: nowrap;
+  }
+
+  .brand img {
+    height: 30px;
+  }
+
+  .top-nav {
+    display: none;
+  }
+
+  .user-text {
+    max-width: 150px;
+  }
+
+  .user-name,
+  .user-sub {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bottom-nav {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    height: calc(var(--bottom-nav) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--deep);
+    box-shadow: 0 -2px 12px rgba(16, 41, 29, 0.2);
+  }
+
+  .bottom-nav-link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--header-text);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .bottom-nav-link.active {
+    color: var(--lime);
+  }
+
+  .bottom-nav-link.active::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 25%;
+    right: 25%;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--lime);
+  }
+
+  .bottom-nav-link .badge {
+    position: absolute;
+    top: 6px;
+    left: calc(50% + 6px);
+  }
+}
+
+/* ---------- step bar (buyer flow) ---------- */
+.step-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-bar li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.step-bar .step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--card);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.step-bar li.current {
+  color: var(--ink-strong);
+}
+
+.step-bar li.current .step-num {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.step-bar li.done .step-num {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+@media (max-width: 640px) {
+  .step-bar li:not(.current) .step-label {
+    display: none;
+  }
+}
+
+/* Phones have room for the name again: the nav moves to the bottom tab bar. */
+@media (max-width: 640px) {
+  .user-text {
+    display: flex;
+  }
+}
