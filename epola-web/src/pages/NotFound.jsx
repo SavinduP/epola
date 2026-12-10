@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link } from "react-router-dom";
 import { useAuth } from '../auth/AuthContext.jsx';
 import Icon from '../components/Icon.jsx';
 import logo from '../assets/logo-matching.png';
