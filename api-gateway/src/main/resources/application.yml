@@ -1,0 +1,68 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    loadbalancer:
+      cache:
+        ttl: 5s
+    gateway:
+      server:
+        webflux:
+          # Spring Cloud 2025.x property names. Older tutorials use spring.cloud.gateway.routes,
+          # which no longer works.
+          routes:
+            - id: user-service
+              uri: lb://user-service
+              predicates:
+                - Path=/api/auth/**,/api/users/**
+            - id: seller-service
+              uri: lb://seller-service
+              predicates:
+                - Path=/api/sellers/**
+            - id: listing-service
+              uri: lb://listing-service
+              predicates:
+                - Path=/api/listings/**,/api/produce/**,/api/produce
+            - id: matching-service
+              uri: lb://matching-service
+              predicates:
+                - Path=/api/match/**,/api/match
+            - id: price-service
+              uri: lb://price-service
+              predicates:
+                - Path=/api/prices/**,/api/reports/**
+          # /internal/** is deliberately not routed. Only services call it, directly.
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowed-origins:
+                  - http://localhost:5173
+                  - http://localhost:4173
+                allowed-methods: [GET, POST, PUT, PATCH, DELETE, OPTIONS]
+                allowed-headers: ['*']
+                max-age: 3600
+
+epola:
+  jwt:
+    # Must be exactly the same secret as user-service (at least 32 characters).
+    secret: ${EPOLA_JWT_SECRET:epola-dev-secret-change-me-0123456789abcdef}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    registry-fetch-interval-seconds: 5
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 15
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

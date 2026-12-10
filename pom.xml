@@ -26,6 +26,7 @@
         <module>seller-service</module>
         <module>matching-service</module>
         <module>price-service</module>
+        <module>api-gateway</module>
     </modules>
 
     <properties>
