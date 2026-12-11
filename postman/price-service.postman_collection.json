@@ -1,0 +1,108 @@
+{
+  "info": {
+    "_postman_id": "c367a2e8-fbf2-4f2a-a72e-1c73d413c75b",
+    "name": "ePola Price Service",
+    "description": "Gateway checks for the price service. Run Sign in first to set the collection token, then run the three Price Service checks. Requires the API gateway and dependent services to be running.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "gatewayUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" },
+    { "key": "buyerEmail", "value": "nimal@epola.test" },
+    { "key": "buyerPassword", "value": "Epola@123" }
+  ],
+  "item": [
+    {
+      "name": "Sign in (setup)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{buyerEmail}}\",\n  \"password\": \"{{buyerPassword}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{gatewayUrl}}/api/auth/login",
+        "description": "Run this first. Saves the returned token as a collection variable for the successful price request."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login succeeds', function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.test('Login response contains a token', function () { pm.expect(body.token).to.be.a('string').and.not.empty; });",
+              "pm.collectionVariables.set('token', body.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Prices today (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+        "url": "{{gatewayUrl}}/api/prices/today",
+        "description": "Successful authenticated request; expects the price service and listing service to be available."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Returns 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Returns a JSON array', function () { pm.expect(pm.response.json()).to.be.an('array'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Prices today without token (401)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": { "type": "noauth" },
+        "url": "{{gatewayUrl}}/api/prices/today",
+        "description": "Expected authorization error; deliberately sends no bearer token."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Returns 401 without a token', function () { pm.response.to.have.status(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trend with invalid days (400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+        "url": "{{gatewayUrl}}/api/prices/1/trend?days=31",
+        "description": "Expected validation error because the trend endpoint accepts 1 to 30 days."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Returns 400 for days outside the allowed range', function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
