@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import { useBasket } from '../../basket/BasketContext.jsx';
 import { PageHeader, StepBar } from '../../components/Bits.jsx';
