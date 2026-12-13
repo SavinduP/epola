@@ -1,0 +1,436 @@
+/* Page-level building blocks shared by the Phase 5 pages. */
+
+.center {
+  text-align: center;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.strong {
+  font-weight: 800;
+  color: var(--ink-strong);
+}
+
+/* ---------- segmented control and chips ---------- */
+.segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius);
+  background: var(--code);
+}
+
+.segmented button {
+  min-height: var(--tap);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.segmented button[aria-selected='true'] {
+  background: #fff;
+  color: var(--green);
+  box-shadow: 0 1px 3px rgba(20, 50, 30, 0.15);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.chip[aria-pressed='true'],
+.chip.on {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.chip.sun {
+  background: var(--cream);
+  border-color: var(--sun);
+  color: var(--ink-strong);
+}
+
+.chip .count {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* ---------- forms ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check-row input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green);
+}
+
+.form-error {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--red-bg);
+  color: var(--red);
+  font-weight: 700;
+}
+
+.search-input {
+  position: relative;
+}
+
+.search-input svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search-input .input {
+  padding-left: 42px;
+}
+
+/* ---------- layout ---------- */
+.layout-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.layout-side.left {
+  grid-template-columns: 340px minmax(0, 1fr);
+}
+
+.side-sticky {
+  position: sticky;
+  top: 96px;
+}
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 980px) {
+  .layout-side,
+  .layout-side.left {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side-sticky {
+    position: static;
+  }
+}
+
+/* ---------- stat cards ---------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.stat {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat .stat-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.stat .stat-value {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ink-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat .stat-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat {
+    padding: 12px 14px;
+    border-radius: var(--radius);
+  }
+
+  .stat .stat-value {
+    font-size: 26px;
+  }
+}
+
+/* ---------- produce name with icon ---------- */
+.produce-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.produce-name b {
+  display: block;
+  color: var(--ink-strong);
+}
+
+.produce-name span {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- stall code ---------- */
+.stall-code {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--tint);
+  color: var(--green);
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* ---------- notices ---------- */
+.notice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--cream);
+  color: #5a4300;
+}
+
+.notice.info {
+  background: var(--tint);
+  color: var(--deep);
+}
+
+.notice.error {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.notice b {
+  color: inherit;
+}
+
+/* ---------- key/value facts ---------- */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.fact {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+
+.fact span {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.fact b {
+  font-size: 20px;
+  color: var(--ink-strong);
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  margin: 0;
+  font-size: 15px;
+}
+
+.kv dt {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.kv dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+/* ---------- avatar ---------- */
+.avatar-lg {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--ink-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.avatar-lg.soft {
+  background: var(--tint);
+  color: var(--green);
+}
+
+/* ---------- dimmed rows/cards (sold out, not possible) ---------- */
+.dimmed {
+  opacity: 0.6;
+}
+
+.price-up {
+  color: var(--red);
+  font-weight: 800;
+}
+
+.price-down {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.price-same {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.back-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--tap);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.phone-only {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .phone-only {
+    display: flex !important;
+  }
+}
+
+/* ---------- 404 / not allowed ---------- */
+.status-page {
+  max-width: 560px;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.status-page .status-logo {
+  align-self: center;
+  height: 56px;
+  width: auto;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.status-page svg {
+  color: var(--green);
+}
+
+/* Long chip rows scroll sideways inside themselves on phones (the page never does). */
+@media (max-width: 640px) {
+  .chips.scroll {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -16px;
+    padding: 2px 16px 6px;
+    scrollbar-width: none;
+  }
+
+  .chips.scroll .chip {
+    flex: none;
+  }
+}
+
+.status-page.in-shell {
+  min-height: 0;
+  padding-top: 48px;
+}
+
+/* On narrow screens, a side column marked side-first moves above the main one. */
+@media (max-width: 980px) {
+  .layout-side > .side-first {
+    order: -1;
+  }
+}
