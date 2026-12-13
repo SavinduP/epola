@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router';
+import { Link, useParams } from 'react-router-dom';
 import { PageHeader } from '../../components/Bits.jsx';
 import DataTable from '../../components/DataTable.jsx';
 import ProduceIcon from '../../components/ProduceIcon.jsx';

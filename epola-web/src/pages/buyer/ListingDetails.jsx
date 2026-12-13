@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useParams } from 'react-router-dom';
 import { useBasket } from '../../basket/BasketContext.jsx';
 import { PhoneLink } from '../../components/Bits.jsx';
 import DataTable from '../../components/DataTable.jsx';
