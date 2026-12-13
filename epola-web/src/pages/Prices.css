@@ -1,0 +1,78 @@
+.price-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.big-number {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--ink-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.price-range {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+}
+
+.price-range > div {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--code);
+}
+
+.price-range dt {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.price-range dd {
+  margin: 0;
+  font-weight: 800;
+  color: var(--ink-strong);
+}
+
+.trend-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.trend-chart .axis {
+  font-size: 13px;
+  fill: var(--muted);
+  font-family: var(--font);
+}
+
+.trend-chart .axis.today {
+  font-weight: 800;
+  fill: var(--ink-strong);
+}
+
+.data-table tr.row-on td {
+  background: #fffbea;
+}
+
+@media (max-width: 640px) {
+  .big-number {
+    font-size: 30px;
+  }
+
+  .price-range {
+    width: 100%;
+  }
+
+  .price-range > div {
+    flex: 1;
+    padding: 6px 10px;
+  }
+
+  .trend-chart .axis {
+    font-size: 18px;
+  }
+}

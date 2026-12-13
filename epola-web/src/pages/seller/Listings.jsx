@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router-dom';
 import { api } from '../../api/client.js';
 import { PageHeader } from '../../components/Bits.jsx';
 import BottomSheet from '../../components/BottomSheet.jsx';

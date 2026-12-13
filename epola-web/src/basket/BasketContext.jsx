@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { useAuth } from '../auth/AuthContext'
 
-const MAX_ITEMS = 5
+const MAX_ITEMS = 10
 const BasketContext = createContext(null)
 
 function load(key) {
